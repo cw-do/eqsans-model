@@ -54,8 +54,11 @@ button, input { font: inherit; color: inherit; }
 .hud-head b { font: 700 14px var(--display); color: var(--ink); }
 #counts { font-variant-numeric: tabular-nums; color: var(--holo); }
 .plots { display: flex; gap: 6px; align-items: stretch; }
-#det2d { width: 38%; aspect-ratio: 1; border-radius: 8px; background: #000; }
-#iq { width: 62%; min-width: 0; border-radius: 8px; background: rgba(0, 0, 0, 0.35); }
+/* The detector image must stay square: the detector is 1 m x 1 m and a sphere's pattern is round. Left to stretch to the
+   row height (the flex default) it was drawn 22 % taller than wide. The widths are chosen so the square and the 4:3 plot
+   come out the same height. */
+#det2d { flex: 0 0 auto; align-self: flex-start; width: 42.4%; aspect-ratio: 1; border-radius: 8px; background: #000; }
+#iq { flex: 1 1 0; width: 0; min-width: 0; border-radius: 8px; background: rgba(0, 0, 0, 0.35); }
 .seg { display: flex; gap: 4px; margin: 8px 0 6px; padding: 3px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); }
 .seg button { flex: 1; border: 0; background: none; border-radius: 8px; padding: 5px 0; font-size: 11.5px; color: var(--ink-2); cursor: pointer; }
 .seg button.on { background: rgba(98, 220, 255, 0.18); color: var(--holo); }
