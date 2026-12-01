@@ -1262,7 +1262,7 @@ const site = buildSite(THREE);
 site.group.rotation.y = BL6_ANGLE - PI / 2;
 scene.add(site.group); site.group.updateMatrixWorld(true);
 const SITE_POS = site.group.localToWorld(new THREE.Vector3(120, 230, -640)), SITE_TGT = site.group.localToWorld(new THREE.Vector3(10, 0, -40));
-const DIVE_POS = new THREE.Vector3(13, 150, 70), DIVE_TGT = new THREE.Vector3(13, 0, 0), DIVE_T = 5;            // seconds of wall-clock time for the dive
+const DIVE_POS = new THREE.Vector3(13, 150, 70), DIVE_TGT = new THREE.Vector3(13, 0, 0), DIVE_T = 4;            // seconds of wall-clock time for the dive
 const SKY = 0xa8c6de, DARK = 0x0a0e15;
 let mode = 'inst', dive = null;
 const siteLabelEls = site.labels.map((l) => {
