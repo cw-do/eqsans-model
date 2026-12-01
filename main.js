@@ -1195,8 +1195,8 @@ function updateTour(realDt) {
 // ───────────────────────── main loop ─────────────────────────
 const clock = new THREE.Clock(), v3 = new THREE.Vector3();
 let texTimer = 0, plotTimer = 0;
-function step(realDt) {
-  if (dive) updateDive(realDt);
+function step(realDt, wallDt = realDt) {
+  if (dive) updateDive(wallDt);                                    // wall clock: a slow GPU must not stretch the dive
   if (mode !== 'inst') site.update(realDt);
   if (tour) updateTour(realDt);
   const dt = realDt * (tour ? tour.speed : simSpeed);
@@ -1262,7 +1262,7 @@ const site = buildSite(THREE);
 site.group.rotation.y = BL6_ANGLE - PI / 2;
 scene.add(site.group); site.group.updateMatrixWorld(true);
 const SITE_POS = site.group.localToWorld(new THREE.Vector3(120, 230, -640)), SITE_TGT = site.group.localToWorld(new THREE.Vector3(10, 0, -40));
-const DIVE_POS = new THREE.Vector3(13, 150, 70), DIVE_TGT = new THREE.Vector3(13, 0, 0), DIVE_T = 9;
+const DIVE_POS = new THREE.Vector3(13, 150, 70), DIVE_TGT = new THREE.Vector3(13, 0, 0), DIVE_T = 5;            // seconds of wall-clock time for the dive
 const SKY = 0xa8c6de, DARK = 0x0a0e15;
 let mode = 'inst', dive = null;
 const siteLabelEls = site.labels.map((l) => {
@@ -1338,7 +1338,8 @@ $('btn-site').onclick = showSite;
 if (location.hash === '#eqsans') showInstrument(); else showSite();
 
 function frame() {
-  step(Math.min(clock.getDelta(), 0.05));
+  const d = clock.getDelta();
+  step(Math.min(d, 0.05), Math.min(d, 0.25));
   composer.render();
   requestAnimationFrame(frame);
 }
